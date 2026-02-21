@@ -1,0 +1,541 @@
+/* ========================================
+   CaféEase - Custom Styling
+   ======================================== */
+
+:root {
+    /* Color Palette */
+    --cafeease-primary: #C4A57B;      /* Warm Brown */
+    --cafeease-secondary: #D4B5A0;    /* Light Brown */
+    --cafeease-accent: #8B6F47;       /* Dark Brown */
+    --cafeease-light: #F5F1ED;        /* Cream */
+    --cafeease-dark: #3D3D3D;         /* Dark Gray */
+    --cafeease-success: #4CAF50;      /* Green */
+    --cafeease-danger: #F44336;       /* Red */
+    --cafeease-warning: #FF9800;      /* Orange */
+    
+    /* Typography */
+    --font-primary: 'Poppins', sans-serif;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+}
+
+* {
+    font-family: var(--font-primary);
+}
+
+body {
+    background-color: #fff;
+    color: var(--cafeease-dark);
+    line-height: 1.6;
+}
+
+/* ========================================
+   Navigation Bar
+   ======================================== */
+
+.cafeease-navbar {
+    background: linear-gradient(135deg, #fff 0%, #f9f7f4 100%) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-bottom: 3px solid var(--cafeease-primary);
+    padding: 1rem 0 !important;
+}
+
+.cafeease-logo {
+    max-height: 50px;
+    transition: transform 0.3s ease;
+}
+
+.cafeease-logo:hover {
+    transform: scale(1.05);
+}
+
+.cafeease-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cafeease-accent);
+    letter-spacing: 0.5px;
+}
+
+.cafeease-navbar .nav-link {
+    color: var(--cafeease-dark) !important;
+    font-weight: 500;
+    margin: 0 0.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.cafeease-navbar .nav-link:hover,
+.cafeease-navbar .nav-link.active {
+    color: var(--cafeease-primary) !important;
+}
+
+.cafeease-navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--cafeease-primary);
+    transition: width 0.3s ease;
+}
+
+.cafeease-navbar .nav-link:hover::after {
+    width: 100%;
+}
+
+/* Dropdown Menu */
+.cafeease-navbar .dropdown-menu {
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    margin-top: 0.5rem;
+}
+
+.cafeease-navbar .dropdown-item:hover {
+    background-color: var(--cafeease-light);
+    color: var(--cafeease-primary);
+}
+
+/* ========================================
+   Hero Section
+   ======================================== */
+
+.cafeease-hero {
+    background: linear-gradient(135deg, var(--cafeease-primary) 0%, var(--cafeease-secondary) 100%);
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 3rem 0;
+}
+
+.cafeease-hero-logo {
+    max-width: 200px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.cafeease-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: 1px;
+}
+
+.cafeease-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    opacity: 0.95;
+    margin-bottom: 2rem;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.btn-cafeease {
+    background-color: var(--cafeease-accent);
+    border-color: var(--cafeease-accent);
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(139, 111, 71, 0.3);
+}
+
+.btn-cafeease:hover {
+    background-color: #6d5737;
+    border-color: #6d5737;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 111, 71, 0.4);
+}
+
+.btn-outline-cafeease {
+    color: var(--cafeease-accent);
+    border: 2px solid var(--cafeease-accent);
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-cafeease:hover {
+    background-color: var(--cafeease-accent);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   Features Section
+   ======================================== */
+
+.cafeease-features {
+    background-color: var(--cafeease-light);
+    padding: 4rem 0;
+}
+
+.cafeease-section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--cafeease-accent);
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.cafeease-section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--cafeease-primary);
+    border-radius: 2px;
+}
+
+.cafeease-feature-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 2px solid transparent;
+}
+
+.cafeease-feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 24px rgba(196, 165, 123, 0.2);
+    border-color: var(--cafeease-primary);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    color: var(--cafeease-primary);
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.cafeease-feature-card:hover .feature-icon {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.cafeease-feature-card h5 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--cafeease-accent);
+    margin-bottom: 0.5rem;
+}
+
+/* ========================================
+   Main Content
+   ======================================== */
+
+.cafeease-main {
+    min-height: calc(100vh - 200px);
+    padding: 2rem 0;
+}
+
+/* ========================================
+   Dashboard Styles
+   ======================================== */
+
+.dashboard-header {
+    background: linear-gradient(135deg, var(--cafeease-primary) 0%, var(--cafeease-secondary) 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(196, 165, 123, 0.3);
+}
+
+.dashboard-card {
+    background: white;
+    border: none;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--cafeease-primary);
+}
+
+.dashboard-card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.dashboard-card.cashier {
+    border-left-color: var(--cafeease-success);
+}
+
+.dashboard-card.barista {
+    border-left-color: #8B4513;
+}
+
+.dashboard-card.manager {
+    border-left-color: var(--cafeease-warning);
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--cafeease-accent);
+    margin-bottom: 1rem;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: var(--cafeease-light);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--cafeease-primary);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--cafeease-dark);
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+/* ========================================
+   Tables
+   ======================================== */
+
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+.table thead th {
+    background-color: var(--cafeease-primary);
+    color: white;
+    font-weight: 600;
+    padding: 1rem;
+    border: none;
+}
+
+.table tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.table tbody tr:hover {
+    background-color: var(--cafeease-light);
+}
+
+.table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+/* ========================================
+   Forms
+   ======================================== */
+
+.form-label {
+    font-weight: 600;
+    color: var(--cafeease-accent);
+    margin-bottom: 0.5rem;
+}
+
+.form-control,
+.form-select {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--cafeease-primary);
+    box-shadow: 0 0 0 0.2rem rgba(196, 165, 123, 0.25);
+}
+
+.form-control::placeholder {
+    color: #999;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+
+.cafeease-footer {
+    background: linear-gradient(135deg, var(--cafeease-accent) 0%, #5a4630 100%);
+    color: white;
+    padding: 3rem 0 1rem;
+    margin-top: auto;
+}
+
+.cafeease-footer h5,
+.cafeease-footer h6 {
+    color: var(--cafeease-light);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.cafeease-footer a {
+    color: var(--cafeease-secondary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.cafeease-footer a:hover {
+    color: white;
+}
+
+.cafeease-footer ul li {
+    margin-bottom: 0.5rem;
+}
+
+.social-links a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    line-height: 40px;
+    text-align: center;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: var(--cafeease-primary);
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 768px) {
+    .cafeease-title {
+        font-size: 2rem;
+    }
+
+    .cafeease-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .cafeease-section-title {
+        font-size: 1.75rem;
+    }
+
+    .dashboard-header {
+        padding: 1.5rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+}
+
+/* ========================================
+   Alerts & Notifications
+   ======================================== */
+
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+    color: #856404;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+    color: #0c5460;
+}
+
+/* ========================================
+   Loading & Animations
+   ======================================== */
+
+.spinner-cafeease {
+    border: 4px solid var(--cafeease-light);
+    border-top: 4px solid var(--cafeease-primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ========================================
+   Accessibility
+   ======================================== */
+
+a:focus,
+button:focus,
+input:focus {
+    outline: 2px solid var(--cafeease-primary);
+    outline-offset: 2px;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.text-cafeease {
+    color: var(--cafeease-primary) !important;
+}
+
+.text-cafeease-dark {
+    color: var(--cafeease-accent) !important;
+}
+
+.bg-cafeease {
+    background-color: var(--cafeease-primary) !important;
+}
+
+.bg-cafeease-light {
+    background-color: var(--cafeease-light) !important;
+}
+
+.border-cafeease {
+    border-color: var(--cafeease-primary) !important;
+}

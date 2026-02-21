@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn-cafeease {
+    @apply btn bg-cafeease-400 hover:bg-cafeease-600 text-white font-semibold border-0 transition-colors;
+  }
+
+  .btn-cafeease:disabled {
+    @apply bg-gray-400 cursor-not-allowed;
+  }
+
+  .btn-cafeease-outline {
+    @apply btn btn-outline border-cafeease-400 text-cafeease-400 hover:bg-cafeease-400 hover:text-white;
+  }
+
+  .card-cafeease {
+    @apply card bg-white shadow-md border-l-4 border-cafeease-400 rounded-lg;
+  }
+
+  .stat-box {
+    @apply card bg-white shadow-md p-6 text-center hover:shadow-lg transition-shadow;
+  }
+
+  .badge-status-critical {
+    @apply badge badge-error gap-2;
+  }
+
+  .badge-status-low {
+    @apply badge badge-warning gap-2;
+  }
+
+  .badge-status-optimal {
+    @apply badge badge-success gap-2;
+  }
+
+  .badge-status-overstock {
+    @apply badge badge-info gap-2;
+  }
+
+  .input-cafeease {
+    @apply input input-bordered focus:outline-none focus:border-cafeease-400 focus:ring-2 focus:ring-cafeease-200;
+  }
+
+  .select-cafeease {
+    @apply select select-bordered focus:outline-none focus:border-cafeease-400 focus:ring-2 focus:ring-cafeease-200;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-cafeease-100 hover:bg-cafeease-500 transition-all duration-200 font-medium;
+  }
+
+  .nav-link.active {
+    @apply bg-cafeease-400 text-white rounded-r-2xl;
+  }
+
+  .nav-link i {
+    @apply text-lg;
+  }
+}
+
+* {
+  font-family: 'Poppins', sans-serif;
+}
