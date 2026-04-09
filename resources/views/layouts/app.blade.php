@@ -153,37 +153,43 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         @auth
-                            <!-- Dashboard Links Based on Role -->
-                            @if (auth()->user()->isManager())
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('dashboard.manager') }}">
-                                        <i class="fas fa-cog me-1"></i>
-                                        Manager Dashboard
-                                    </a>
-                                </li>
+                            <!-- Dashboard Link - Debug Info -->
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('dashboard') }}"
+                                    title="User Role: {{ auth()->user()->role }}">
+                                    <i class="fas fa-home me-1"></i>
+                                    Dashboard
+                                </a>
+                            </li>
 
-                                <!-- Staff Management Link -->
+                            <!-- Manager Only Links -->
+                            @if (auth()->user()->role === 'manager')
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('manager.staff.index') }}">
                                         <i class="fas fa-users me-1"></i> Staff
                                     </a>
                                 </li>
-                            @endif
-
-                            @if (auth()->user()->isCashier())
                                 <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('dashboard.cashier') }}">
-                                        <i class="fas fa-cash-register me-1"></i>
-                                        Cashier
+                                    <a class="nav-link" href="{{ route('manager.inventory.index') }}">
+                                        <i class="fas fa-boxes me-1"></i> Inventory
                                     </a>
                                 </li>
                             @endif
 
-                            @if (auth()->user()->isBarista())
+                            <!-- Cashier Only Links -->
+                            @if (auth()->user()->role === 'cashier')
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('dashboard.cashier') }}">
+                                        <i class="fas fa-cash-register me-1"></i> POS
+                                    </a>
+                                </li>
+                            @endif
+
+                            <!-- Barista Only Links -->
+                            @if (auth()->user()->role === 'barista')
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('dashboard.barista') }}">
-                                        <i class="fas fa-coffee me-1"></i>
-                                        Barista
+                                        <i class="fas fa-coffee me-1"></i> Orders
                                     </a>
                                 </li>
                             @endif
@@ -196,6 +202,14 @@
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
                                     <li>
+                                        <span class="dropdown-item-text text-muted">
+                                            <small>Role: {{ ucfirst(auth()->user()->role) }}</small>
+                                        </span>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li>
                                         <a class="dropdown-item" href="{{ route('profile.show') }}">
                                             <i class="fas fa-user me-2"></i>My Profile
                                         </a>
@@ -204,7 +218,7 @@
                                         <hr class="dropdown-divider">
                                     </li>
                                     <li>
-                                        <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                        <form method="POST" action="{{ route('logout') }}" class="d-inline-block w-100">
                                             @csrf
                                             <button type="submit" class="dropdown-item">
                                                 <i class="fas fa-sign-out-alt me-2"></i>Logout
@@ -215,7 +229,7 @@
                             </li>
                         @else
                             <li class="nav-item">
-                                <a class="nav-link btn-cafeease text-white px-3" href="{{ route('login') }}">
+                                <a class="nav-link btn btn-cafeease text-white px-3 ms-2" href="{{ route('login') }}">
                                     <i class="fas fa-sign-in-alt me-1"></i>Login
                                 </a>
                             </li>

@@ -9,7 +9,7 @@
             <div class="row align-items-center">
                 <div class="col-md-8">
                     <h1><i class="fas fa-cash-register me-2"></i>Cashier Dashboard</h1>
-                    <p class="mb-0">Welcome, {{ auth()->user()->name }}! Manage transactions and checkout</p>
+                    <p class="mb-0">Welcome, {{ auth()->user()->name }}! Manage orders and checkout</p>
                 </div>
                 <div class="col-md-4 text-md-end">
                     <p class="mb-0"><strong>{{ now()->format('l, F d, Y') }}</strong></p>
@@ -21,26 +21,29 @@
         <div class="row mb-4">
             <div class="col-md-3">
                 <div class="stat-box">
-                    <div class="stat-number">₱45,250</div>
-                    <div class="stat-label">Total Sales Today</div>
+                    <div class="stat-number">
+                        {{ auth()->user()->createdOrders()->whereDate('created_at', today())->sum('total_amount') }}</div>
+                    <div class="stat-label">Today's Sales</div>
                 </div>
             </div>
             <div class="col-md-3">
                 <div class="stat-box">
-                    <div class="stat-number">127</div>
-                    <div class="stat-label">Total Transactions</div>
+                    <div class="stat-number">
+                        {{ auth()->user()->createdOrders()->whereDate('created_at', today())->count() }}</div>
+                    <div class="stat-label">Orders Today</div>
                 </div>
             </div>
             <div class="col-md-3">
                 <div class="stat-box">
-                    <div class="stat-number">₱356.50</div>
-                    <div class="stat-label">Average Transaction</div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="stat-box">
-                    <div class="stat-number">8</div>
+                    <div class="stat-number">{{ auth()->user()->createdOrders()->where('status', 'pending')->count() }}
+                    </div>
                     <div class="stat-label">Pending Orders</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-box">
+                    <div class="stat-number">{{ auth()->user()->createdOrders()->where('status', 'ready')->count() }}</div>
+                    <div class="stat-label">Ready for Pickup</div>
                 </div>
             </div>
         </div>
@@ -49,57 +52,56 @@
         <div class="row">
             <!-- Quick Actions -->
             <div class="col-lg-4">
-                <div class="dashboard-card cashier">
+                <div class="dashboard-card">
                     <h5 class="card-title"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
-                    <button class="btn btn-cafeease w-100 mb-2">
-                        <i class="fas fa-plus-circle me-2"></i>New Transaction
-                    </button>
-                    <button class="btn btn-outline-cafeease w-100 mb-2">
-                        <i class="fas fa-history me-2"></i>View History
-                    </button>
-                    <button class="btn btn-outline-cafeease w-100">
-                        <i class="fas fa-calculator me-2"></i>Daily Report
-                    </button>
+                    <a href="{{ route('cashier.orders.create') }}" class="btn btn-cafeease w-100 mb-2">
+                        <i class="fas fa-plus-circle me-2"></i>New Order
+                    </a>
+                    <a href="{{ route('cashier.orders.index') }}" class="btn btn-outline-cafeease w-100">
+                        <i class="fas fa-list me-2"></i>View All Orders
+                    </a>
                 </div>
             </div>
 
-            <!-- Recent Transactions -->
+            <!-- Recent Orders -->
             <div class="col-lg-8">
-                <div class="dashboard-card cashier">
-                    <h5 class="card-title"><i class="fas fa-list me-2"></i>Recent Transactions</h5>
+                <div class="dashboard-card">
+                    <h5 class="card-title"><i class="fas fa-clock me-2"></i>Recent Orders</h5>
                     <div class="table-responsive">
                         <table class="table">
-                            <thead>
+                            <thead class="table-light">
                                 <tr>
-                                    <th>Time</th>
+                                    <th>Order</th>
                                     <th>Items</th>
                                     <th>Amount</th>
-                                    <th>Payment</th>
                                     <th>Status</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>2:45 PM</td>
-                                    <td>2x Latte, 1x Pastry</td>
-                                    <td>₱385.00</td>
-                                    <td>Cash</td>
-                                    <td><span class="badge bg-success">Completed</span></td>
-                                </tr>
-                                <tr>
-                                    <td>2:38 PM</td>
-                                    <td>1x Cappuccino</td>
-                                    <td>₱150.00</td>
-                                    <td>Card</td>
-                                    <td><span class="badge bg-success">Completed</span></td>
-                                </tr>
-                                <tr>
-                                    <td>2:30 PM</td>
-                                    <td>3x Americano, 2x Muffin</td>
-                                    <td>₱620.00</td>
-                                    <td>Cash</td>
-                                    <td><span class="badge bg-success">Completed</span></td>
-                                </tr>
+                                @forelse(auth()->user()->createdOrders()->latest()->limit(5)->get() as $order)
+                                    <tr>
+                                        <td><strong>#{{ str_pad($order->id, 4, '0', STR_PAD_LEFT) }}</strong></td>
+                                        <td>{{ $order->items->count() }} items</td>
+                                        <td>₱{{ number_format($order->total_amount, 2) }}</td>
+                                        <td>
+                                            @php
+                                                $statusColors = [
+                                                    'pending' => 'warning',
+                                                    'preparing' => 'info',
+                                                    'ready' => 'success',
+                                                    'completed' => 'secondary',
+                                                    'cancelled' => 'danger',
+                                                ];
+                                            @endphp
+                                            <span
+                                                class="badge bg-{{ $statusColors[$order->status] }}">{{ ucfirst($order->status) }}</span>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted py-3">No orders yet</td>
+                                    </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>

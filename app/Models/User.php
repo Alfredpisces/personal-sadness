@@ -42,6 +42,22 @@ class User extends Authenticatable
     }
 
     /**
+     * Get orders created by this cashier
+     */
+    public function createdOrders(): HasMany
+    {
+        return $this->hasMany(Order::class, 'cashier_id');
+    }
+
+    /**
+     * Get orders assigned to this barista
+     */
+    public function assignedOrders(): HasMany
+    {
+        return $this->hasMany(Order::class, 'barista_id');
+    }
+
+    /**
      * Check if user has a specific role
      */
     public function hasRole($role): bool
